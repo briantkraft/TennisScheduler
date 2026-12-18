@@ -282,9 +282,9 @@ function rollForwardWeek(){
  weekEnd.setDate(weekEnd.getDate()+((8-today.getDay())%7||7));
  const keepFromKey=formatDate(keepFrom);
  const weekEndKey=formatDate(weekEnd),orderedDates=[...schedule.dates].sort();
- const rolling=orderedDates.filter(date=>date>=todayKey&&date<weekEndKey);
+ const rolling=orderedDates.filter(date=>date>=todayKey).slice(0,1);
  if(!rolling.length){alert("There are no remaining scheduled play days in the current week to roll forward.");return}
- const removed=orderedDates.filter(date=>date<keepFromKey||(date>=todayKey&&date<weekEndKey));
+ const removed=orderedDates.filter(date=>date<keepFromKey||rolling.includes(date));
  schedule.dates=orderedDates.filter(date=>!removed.includes(date));
  const sessionsPerWeek=rolling.length;
  const lastDate=schedule.dates.length?schedule.dates[schedule.dates.length-1]:todayKey;
