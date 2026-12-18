@@ -164,7 +164,7 @@ function updatePlayDays(){
  const today=new Date();today.setHours(0,0,0,0);
  const todayKey=formatDate(today),keepFrom=new Date(today);keepFrom.setDate(keepFrom.getDate()-5);
  const keepFromKey=formatDate(keepFrom);
- const recentPast=schedule.dates.filter(date=>date>=keepFromKey&&date<todayKey);
+ const recentPast=schedule.dates.filter(date=>date>=keepFromKey&&date<=todayKey);
  const nextDates=generateNextDates(21,schedule.playDays);
  schedule.dates=[...new Set(recentPast.concat(nextDates))].sort();
  saveLocal();render();
