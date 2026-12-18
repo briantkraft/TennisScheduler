@@ -277,19 +277,14 @@ function deletePlayer(i){if(!isScheduleManager()){alert("Only the Scheduler Owne
 function rollForwardWeek(){
  if(!isScheduleManager()){alert("Select your Scheduler Owner name before rolling the schedule forward.");return}
  const today=new Date();today.setHours(0,0,0,0);
- const todayKey=formatDate(today),keepFrom=new Date(today),weekEnd=new Date(today);
+ const todayKey=formatDate(today),keepFrom=new Date(today);
  keepFrom.setDate(today.getDate()-5);
- weekEnd.setDate(weekEnd.getDate()+((8-today.getDay())%7||7));
- const keepFromKey=formatDate(keepFrom);
- const weekEndKey=formatDate(weekEnd),orderedDates=[...schedule.dates].sort();
- const rolling=orderedDates.filter(date=>date>=todayKey).slice(0,1);
- if(!rolling.length){alert("There are no remaining scheduled play days in the current week to roll forward.");return}
- const removed=orderedDates.filter(date=>date<keepFromKey||rolling.includes(date));
+ const keepFromKey=formatDate(keepFrom),orderedDates=[...schedule.dates].sort();
+ const removed=orderedDates.filter(date=>date<keepFromKey);
  schedule.dates=orderedDates.filter(date=>!removed.includes(date));
- const sessionsPerWeek=rolling.length;
  const lastDate=schedule.dates.length?schedule.dates[schedule.dates.length-1]:todayKey;
  let current=new Date((lastDate>todayKey?lastDate:todayKey)+"T00:00:00"),added=[];
- while(added.length<sessionsPerWeek){current.setDate(current.getDate()+1);if(schedule.playDays.includes(current.getDay()))added.push(formatDate(current))}
+ while(added.length<1){current.setDate(current.getDate()+1);if(schedule.playDays.includes(current.getDay()))added.push(formatDate(current))}
  schedule.dates=schedule.dates.concat(added).sort();
  added.forEach(date=>schedule.players.forEach(player=>player.availability[date]=""));
  removed.forEach(date=>schedule.players.forEach(player=>delete player.availability[date]));
